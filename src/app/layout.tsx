@@ -9,9 +9,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Art's of Piya — We Believe in Quality.",
+  title: "Israt's Cloth — We Believe in Quality.",
   description:
-    "Art's of Piya - Women's Clothing, Organic & Herbal Goods, Bags, Jewellery and more.",
+    "Israt's Cloth - Women's Clothing, Organic & Herbal Goods, Bags, Jewellery and more.",
 };
 
 export default function RootLayout({

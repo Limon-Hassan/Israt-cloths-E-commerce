@@ -1,114 +1,135 @@
 import Image from "next/image";
 import Link from "next/link";
+import Container from "./container/Container";
 
-type Item = {
+type Product = {
   id: string;
   name: string;
   image: string;
   price: number;
   oldPrice?: number;
-  rating?: number;
+  rating: number;
 };
 
-const topRated: Item[] = [
-  { id: "jamdani", name: "Unstitched Exclusive Jamdani", image: "/images/products/jamdani.jpg", price: 2500, oldPrice: 2750, rating: 5 },
-  { id: "shreya", name: "Shreya", image: "/images/products/kolka.jpg", price: 1855, oldPrice: 2650, rating: 5 },
-  { id: "megha", name: "Megha", image: "/images/products/janvi.jpg", price: 1855, oldPrice: 2650, rating: 5 },
+const topRated: Product[] = [
+  { id: "jamdani", name: "Unstitched Exclusive Jamdani", image: "/images/684.jpg", price: 2500, oldPrice: 2750, rating: 5 },
+  { id: "shreya", name: "Shreya", image: "/images/684.jpg", price: 2250, oldPrice: 2650, rating: 5 },
+  { id: "megha", name: "Megha", image: "/images/684.jpg", price: 2250, oldPrice: 2650, rating: 5 },
 ];
 
-const bestSelling: Item[] = [
-  { id: "hair-oil", name: "Organic Hair Oil", image: "/images/products/hair-oil-p.jpg", price: 380, rating: 3.5 },
-  { id: "hair-pack", name: "Organic Hair Pack", image: "/images/products/hair-pack.jpg", price: 250, rating: 2 },
-  { id: "hair-tonic", name: "Hair Growth Tonic", image: "/images/products/hair-tonic.jpg", price: 350, rating: 5 },
+const bestSelling: Product[] = [
+  { id: "hair-oil", name: "Organic Hair Oil", image: "/images/684.jpg", price: 380, rating: 3.5 },
+  { id: "hair-pack", name: "Organic Hair Pack", image: "/images/684.jpg", price: 250, rating: 2 },
+  { id: "hair-tonic", name: "Hair Growth Tonic", image: "/images/684.jpg", price: 350, rating: 5 },
 ];
 
-const onSale: Item[] = bestSelling;
+const onSale: Product[] = [
+  { id: "hair-oil-s", name: "Organic Hair Oil", image: "/images/684.jpg", price: 380, rating: 3.5 },
+  { id: "hair-pack-s", name: "Organic Hair Pack", image: "/images/684.jpg", price: 250, rating: 2 },
+  { id: "hair-tonic-s", name: "Hair Growth Tonic", image: "/images/684.jpg", price: 350, rating: 5 },
+];
 
-function Stars({ value = 0 }: { value?: number }) {
+function Stars({ value }: { value: number }) {
   return (
-    <div className="flex items-center text-amber-400">
-      {[1, 2, 3, 4, 5].map((s) => (
-        <svg key={s} viewBox="0 0 20 20" fill={s <= Math.round(value) ? "currentColor" : "#e5e7eb"} className="h-3.5 w-3.5">
-          <path d="M10 1.5l2.7 5.7 6.3.6-4.7 4.3 1.2 6.2L10 15.6 4.5 18.3l1.2-6.2L1 7.8l6.3-.6L10 1.5z" />
-        </svg>
-      ))}
+    <div className="flex items-center gap-0.5">
+      {[1, 2, 3, 4, 5].map((s) => {
+        const filled = value >= s;
+        const half = !filled && value >= s - 0.5;
+        return (
+          <svg key={s} viewBox="0 0 20 20" className="h-3.5 w-3.5">
+            {half ? (
+              <>
+                <defs>
+                  <linearGradient id={`h${s}`}>
+                    <stop offset="50%" stopColor="#f59e0b" />
+                    <stop offset="50%" stopColor="#e5e7eb" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M10 1.5l2.7 5.7 6.3.6-4.7 4.3 1.2 6.2L10 15.6 4.5 18.3l1.2-6.2L1 7.8l6.3-.6L10 1.5z"
+                  fill={`url(#h${s})`}
+                />
+              </>
+            ) : (
+              <path
+                d="M10 1.5l2.7 5.7 6.3.6-4.7 4.3 1.2 6.2L10 15.6 4.5 18.3l1.2-6.2L1 7.8l6.3-.6L10 1.5z"
+                fill={filled ? "#f59e0b" : "#e5e7eb"}
+              />
+            )}
+          </svg>
+        );
+      })}
     </div>
   );
 }
 
-function ItemRow({ item }: { item: Item }) {
+function ProductRow({ product }: { product: Product }) {
   return (
-    <Link href={`/product/${item.id}`} className="flex items-center gap-3 group">
-      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded">
-        <Image src={item.image} alt={item.name} fill className="object-cover" />
+    <Link href={`/product/${product.id}`} className="group flex items-center gap-3">
+      <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded bg-gray-100">
+        <Image
+          src={product.image}
+          alt={product.name}
+          fill
+          sizes="72px"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
       </div>
-      <div>
-        <p className="text-sm text-gray-800 group-hover:text-brand-green">{item.name}</p>
-        {item.rating !== undefined && <Stars value={item.rating} />}
-        <p className="mt-0.5 text-sm">
-          {item.oldPrice && <span className="mr-1 text-gray-400 line-through">{item.oldPrice.toLocaleString()}৳</span>}
-          <span className="font-semibold text-gray-900">{item.price.toLocaleString()}৳</span>
+
+      <div className="flex flex-col gap-1">
+        <p className="text-sm font-medium text-gray-800 group-hover:text-amber-600 transition-colors line-clamp-2 leading-snug">
+          {product.name}
         </p>
+        <Stars value={product.rating} />
+        <div className="flex items-center gap-2">
+          {product.oldPrice && (
+            <span className="text-xs text-gray-400 line-through">
+              {product.oldPrice.toLocaleString()}.00৳
+            </span>
+          )}
+          <span className="text-sm font-semibold text-gray-900">
+            {product.price.toLocaleString()}.00৳
+          </span>
+        </div>
       </div>
     </Link>
   );
 }
 
-const promoStrips = [
-  { titleBn: "গোলাপের গুড়া", price: "১৫০/-", image: "/images/banners/rose-powder.jpg", bg: "bg-emerald-50" },
-  { titleBn: "মেহেদী গুড়া", price: "১৫০/-", image: "/images/banners/henna-powder.jpg", bg: "bg-emerald-50" },
-  { titleBn: "রাইস সোপ", price: "৪৩০/-", image: "/images/banners/rice-soap.jpg", bg: "bg-pink-50" },
-];
-
-export default function RatingsSection() {
+function Column({ title, products }: { title: string; products: Product[] }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12">
-      {/* Promo strips */}
-      <div className="mb-12 grid gap-4 sm:grid-cols-3">
-        {promoStrips.map((p) => (
-          <div key={p.titleBn} className={`relative flex items-center justify-between overflow-hidden rounded-lg ${p.bg} p-6`}>
-            <div>
-              <p className="text-xs text-gray-600">হারবাল প্রোডাক্ট</p>
-              <p className="mt-1 text-lg font-bold text-gray-900">{p.titleBn}</p>
-              <p className="text-base font-semibold text-gray-800">{p.price}</p>
-            </div>
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white shadow">
-              <Image src={p.image} alt={p.titleBn} fill className="object-cover" />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <h3 className="mb-4 text-base font-semibold text-gray-900">Top Rated</h3>
-          <div className="flex flex-col gap-4">
-            {topRated.map((i) => (
-              <ItemRow key={i.id} item={i} />
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3 className="mb-4 text-base font-semibold text-gray-900">Best Selling</h3>
-          <div className="flex flex-col gap-4">
-            {bestSelling.map((i) => (
-              <ItemRow key={i.id} item={i} />
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3 className="mb-4 text-base font-semibold text-gray-900">On Sale</h3>
-          <div className="flex flex-col gap-4">
-            {onSale.map((i) => (
-              <ItemRow key={i.id} item={i} />
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3 className="mb-4 text-base font-semibold text-gray-900">Featured</h3>
-          <p className="text-sm text-gray-400">কোনো ফিচারড পণ্য নেই।</p>
-        </div>
-      </div>
-    </section>
+    <div className="flex flex-col gap-5">
+      <h3 className="text-base font-semibold text-gray-900 border-b border-gray-100 pb-3">
+        {title}
+      </h3>
+      {products.map((p) => (
+        <ProductRow key={p.id} product={p} />
+      ))}
+    </div>
   );
 }
+
+const RatingsSection = () => {
+  return (
+    <section className="py-12 bg-red-300/30">
+      <Container className="mx-auto max-w-[1570px] px-4">
+        <div>
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <Column title="Top Rated" products={topRated} />
+            <Column title="Best Selling" products={bestSelling} />
+            <Column title="On Sale" products={onSale} />
+
+            <div className="flex flex-col gap-5">
+              <h3 className="text-base font-semibold text-gray-900 border-b border-gray-100 pb-3">
+                Featured
+              </h3>
+              <p className="text-sm text-gray-400">কোনো ফিচারড পণ্য নেই।</p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+};
+
+export default RatingsSection;

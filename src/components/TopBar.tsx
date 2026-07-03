@@ -9,7 +9,7 @@ export default function TopBar() {
 
         <div className="flex items-center justify-between  py-2">
           <div className="flex items-center gap-1 text-sm">
-            <span className="text-lg font-bold italic text-brand-green">Is</span>
+            <span className="text-lg font-bold italic text-red-400">Is</span>
             <span className="font-semibold tracking-wide text-gray-800">
               Israt's Cloth
             </span>

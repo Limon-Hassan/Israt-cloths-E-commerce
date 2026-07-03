@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <footer>
       {/* Promo banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-pink-50 via-pink-100 to-pink-50 py-10">
+      <div className="relative overflow-hidden bg-linear-to-r from-pink-50 via-red-100 to-red-50 py-10">
         <div className="mx-auto flex max-w-7xl items-center justify-end gap-6 px-4">
           <div className="text-right">
             <p className="text-xs font-bold uppercase tracking-wide text-indigo-900">New Design</p>
@@ -34,7 +34,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-full border-4 border-white shadow-lg sm:h-48 sm:w-48">
-            <Image src="/images/banners/new-release.jpg" alt="New design" fill className="object-cover" />
+            <Image src="/logo.png" alt="New design" fill className="object-cover" />
           </div>
         </div>
       </div>
@@ -43,8 +43,8 @@ export default function Footer() {
       <div className="bg-gray-50 py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-brand-green">
-              <Image src="/images/logo.png" alt="Art's of Piya" width={56} height={56} className="rounded-full" />
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-red-400 bg-white shadow-md">
+              <Image src="/logo.png" alt="Art's of Piya" width={100} height={100} priority className="rounded-full w-full h-full" />
             </div>
             <p className="mt-4 flex items-center gap-2 text-sm text-gray-700">
               Hotline: 09644-506070
